@@ -5,10 +5,10 @@ theme: /
 
     state: Start
         q!: $regex</start>
-        a: Привет! Спросите у меня текущую дату или день недели.
+        a: Привет!
 
     state: Date
-        q!: * (дат* / числ* / сегодняшн* числ* / какое сегодня числ* / какая сегодня дат* / сегодняшн* дат* / текущ* дат*) *
+        q!: * (~дата / ~число / ~календарь) *
         script:
             var now = new Date($jsapi.currentTime());
             var dd = ('0' + now.getUTCDate()).slice(-2);
@@ -17,7 +17,7 @@ theme: /
             $reactions.answer(dd + '.' + mm + '.' + yyyy);
 
     state: Week Day
-        q!: * (ден* недел* / какой сегодня ден* / который сегодня ден* / что за ден* недел* / сегодня понедельник / сегодня вторник / сегодня среда / сегодня четверг / сегодня пятница / сегодня суббота / сегодня воскресенье) *
+        q!: * (~неделя / ~день) *
         script:
             var now = new Date($jsapi.currentTime());
             var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
