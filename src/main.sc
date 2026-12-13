@@ -8,6 +8,7 @@ theme: /
         a: Привет!
 
     state: Date
+        intent!: /Date
         q!: * (~дата / ~число / ~календарь) *
         script:
             var now = new Date($jsapi.currentTime());
@@ -17,6 +18,7 @@ theme: /
             $reactions.answer(dd + '.' + mm + '.' + yyyy);
 
     state: Week Day
+        intent!: /Week Day
         q!: * (~неделя / ~день) *
         script:
             var now = new Date($jsapi.currentTime());
