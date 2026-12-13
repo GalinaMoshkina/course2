@@ -8,22 +8,22 @@ theme: /
         a: Привет!
 
     state: Date
-        intent!: /Date
-        q!: * (~дата / ~число / ~календарь) *
+        q!: * (дата / дату / даты / дате / число / числа / числе / date) *
         script:
             var now = new Date($jsapi.currentTime());
             var dd = ('0' + now.getUTCDate()).slice(-2);
             var mm = ('0' + (now.getUTCMonth() + 1)).slice(-2);
             var yyyy = now.getUTCFullYear();
-            $reactions.answer(dd + '.' + mm + '.' + yyyy);
+            $session.res = dd + '.' + mm + '.' + yyyy;
+        a: {{$session.res}}
 
-    state: Week Day
-        intent!: /Week Day
-        q!: * (~неделя / ~день) *
+    state: WeekDay
+        q!: * (неделя / недели / неделю / неделе / день / дня / днем / понедельник / вторник / среда / четверг / пятница / суббота / воскресенье) *
         script:
             var now = new Date($jsapi.currentTime());
-            var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-            $reactions.answer(days[now.getUTCDay()]);
+            var days = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+            $session.res = days[now.getUTCDay()];
+        a: {{$session.res}}
 
     state: NoMatch
         event!: noMatch
